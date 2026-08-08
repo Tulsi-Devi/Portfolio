@@ -4,716 +4,664 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tulsi Devi M | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #6366f1;
-      --secondary: #8b5cf6;
-      --accent: #f472b6;
-      --accent2: #22d3ee;
-      --dark: #0f0f1a;
-      --glass: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.15);
+      --gold: #c9a86a;
+      --gold-light: #e6cf9a;
+      --teal: #2dd4bf;
+      --ink: #0b0e14;
+      --ink-2: #11151e;
+      --paper: #f5f1e8;
+      --muted: rgba(236, 240, 244, 0.62);
+      --line: rgba(201, 168, 106, 0.22);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      background: var(--dark);
-      color: white;
-      font-family: 'Outfit', sans-serif;
+      background: var(--ink);
+      color: #eef1f5;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
-      min-height: 100vh;
+      line-height: 1.7;
     }
 
-    /* ===== THREE.JS CANVAS ===== */
+    /* ===== SELECTION ===== */
+    ::selection { background: rgba(201, 168, 106, 0.35); color: #fff; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(var(--gold), var(--teal)); border-radius: 8px; }
+
+    /* ===== ANIMATED BACKGROUND ===== */
     #canvas-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
+      position: fixed; inset: 0; z-index: 0; opacity: 0.5;
     }
 
     /* ===== NAVIGATION ===== */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 20px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 1000;
-      backdrop-filter: blur(20px);
-      background: rgba(15, 15, 26, 0.7);
-      border-bottom: 1px solid var(--glass-border);
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 18px 8vw;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: 0.4s;
+    }
+
+    header.scrolled {
+      background: rgba(11, 14, 20, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
     }
 
     .logo {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: 1.25rem; font-weight: 700; letter-spacing: 3px;
+      color: var(--gold);
     }
+    .logo span { color: var(--teal); }
 
-    .nav-links {
-      display: flex;
-      gap: 30px;
-      list-style: none;
-    }
+    .nav-links { display: flex; gap: 34px; list-style: none; }
 
     .nav-links a {
-      color: rgba(255, 255, 255, 0.7);
-      text-decoration: none;
-      font-weight: 500;
-      transition: 0.3s;
-      position: relative;
+      color: var(--muted); text-decoration: none; font-size: 0.82rem;
+      font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+      transition: 0.3s; position: relative; padding-bottom: 5px;
     }
 
     .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: 0.3s;
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: linear-gradient(90deg, var(--gold), var(--teal));
+      transition: 0.35s;
     }
 
-    .nav-links a:hover {
-      color: white;
-    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
 
-    .nav-links a:hover::after {
-      width: 100%;
-    }
+.nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
 
     /* ===== HERO ===== */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-      position: relative;
-      overflow: hidden;
+.hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 120px 20px 80px; position: relative; z-index: 1;
     }
 
-    .hero-content {
-      z-index: 10;
-      animation: fadeInUp 1.2s ease;
+    /* ===== AVATAR ===== */
+    .avatar-wrap {
+      position: relative; margin-bottom: 26px; animation: fadeDown 1s ease;
+    }
+    .avatar-ring {
+      width: 118px; height: 118px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--teal));
+      padding: 4px; margin: 0 auto;
+      box-shadow: 0 16px 40px rgba(201,168,106,0.3);
+      animation: floatAvatar 4s ease-in-out infinite;
+    }
+    .avatar-photo {
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; object-position: center top; display: block;
+      background: radial-gradient(circle at 30% 25%, #f6e7c8, #c98f5a);
+    }
+    /* waving hand */
+    .avatar-hand {
+      position: absolute; bottom: 8px; right: -6px; width: 26px; height: 26px;
+      background: #e0b088; border-radius: 50%; border: 2px solid #c98f5a;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; transform-origin: bottom left;
+      animation: wave 1.6s ease-in-out infinite;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+    .avatar-bubble {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%) translateY(-100%);
+      background: #fff; color: var(--ink); font-size: 0.85rem; font-weight: 600;
+      padding: 8px 16px; border-radius: 30px 30px 30px 4px; white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3); letter-spacing: 0.5px;
+      animation: bubblePop 0.9s ease 0.6s backwards;
+    }
+    .avatar-bubble::after {
+      content: ''; position: absolute; bottom: -8px; left: 22px;
+      border: 8px solid transparent; border-top-color: #fff; border-bottom: none;
     }
 
-    .profile-container {
-      position: relative;
-      margin-bottom: 30px;
+    /* Hide the welcome bubble & waving hand by default.
+       Shown only while the intro welcome sequence is on screen. */
+    .avatar-bubble, .avatar-hand { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s ease; }
+    body.has-intro .avatar-bubble, body.has-intro .avatar-hand { opacity: 1; visibility: visible; }
+
+@keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-22deg); }
+      50% { transform: rotate(14deg); }
+      75% { transform: rotate(-12deg); }
+    }
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes bubblePop {
+      from { opacity: 0; transform: translateX(-50%) translateY(-70%) scale(0.7); }
+      to { opacity: 1; transform: translateX(-50%) translateY(-100%) scale(1); }
     }
 
-    .profile-glow {
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, transparent 70%);
-      filter: blur(30px);
-      animation: pulse 3s ease-in-out infinite;
+    /* ===== INTRO OVERLAY ===== */
+    .intro-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at 50% 40%, var(--ink-2), var(--ink) 70%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 26px; transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    .intro-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .intro-avatar {
+      width: 150px; height: 150px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--teal));
+      padding: 5px; box-shadow: 0 20px 50px rgba(201,168,106,0.35);
+      animation: floatAvatar 3.5s ease-in-out infinite;
+    }
+.intro-avatar .avatar-face {
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; object-position: center top; display: block;
+      background: radial-gradient(circle at 30% 25%, #f6e7c8, #c98f5a);
+      overflow: hidden; position: relative;
+    }
+    .intro-avatar .wave-hand {
+      position: absolute; bottom: 6px; right: -10px; width: 34px; height: 34px;
+      background: #e0b088; border-radius: 50%; border: 2px solid #c98f5a;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+      transform-origin: bottom left; animation: wave 1.4s ease-in-out infinite;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
 
-    .profile-pic {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      border: 4px solid transparent;
-      background: linear-gradient(var(--dark), var(--dark)) padding-box,
-                  linear-gradient(135deg, var(--primary), var(--accent), var(--accent2)) border-box;
-      object-fit: cover;
-      position: relative;
-      z-index: 2;
-      animation: float 6s ease-in-out infinite;
+    .intro-text {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: #fff; text-align: center; letter-spacing: 1px;
+      opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease;
+      min-height: 3em; max-width: 90vw;
+    }
+    .intro-text.show { opacity: 1; transform: translateY(0); }
+    .intro-text .accent { color: var(--gold-light); }
+
+    .intro-dots {
+      display: flex; gap: 8px; align-items: center; opacity: 0; transition: opacity 0.5s ease;
+    }
+    .intro-dots.show { opacity: 1; }
+    .intro-dots span {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--gold);
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+    .intro-dots span:nth-child(2) { background: var(--teal); animation-delay: 0.2s; }
+    .intro-dots span:nth-child(3) { background: var(--gold-light); animation-delay: 0.4s; }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(0.6); opacity: 0.4; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .hero-greeting {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 22px;
+      animation: fadeDown 1s ease;
     }
 
     .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 4rem;
-      font-weight: 800;
-      margin-bottom: 15px;
-      background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 50%, var(--accent2) 100%);
-      -webkit-background-clip: text;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700; line-height: 1.05; margin-bottom: 18px;
+      background: linear-gradient(120deg, #fff 0%, var(--gold-light) 45%, var(--teal) 100%);
+      -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: gradientMove 4s ease infinite;
-      background-size: 200% 200%;
+      animation: fadeUp 1s ease;
     }
 
-    .hero-subtitle {
-      font-size: 1.4rem;
-      color: rgba(255, 255, 255, 0.7);
-      margin-bottom: 10px;
-      font-weight: 400;
-      letter-spacing: 1px;
+    .hero-title {
+      color: var(--muted); font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 300; letter-spacing: 1px; margin-bottom: 40px;
+      animation: fadeUp 1.1s ease;
+    }
+    .hero-title strong { color: var(--teal); font-weight: 500; }
+
+    .hero-cta { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; animation: fadeUp 1.2s ease; }
+
+    .btn {
+      padding: 14px 34px; border-radius: 60px; text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
+      font-weight: 500; transition: 0.35s; border: 1px solid transparent;
     }
 
-    .hero-tagline {
-      font-size: 1.1rem;
-      color: rgba(255, 255, 255, 0.5);
-      margin-bottom: 40px;
-      font-weight: 300;
+    .btn-solid {
+      background: linear-gradient(135deg, var(--gold), var(--teal));
+      color: #0b0e14; box-shadow: 0 10px 30px rgba(201, 168, 106, 0.25);
     }
+    .btn-solid:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(45, 212, 191, 0.3); }
+
+    .btn-outline { border-color: var(--line); color: #fff; }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(201, 168, 106, 0.08); transform: translateY(-3px); }
 
     .scroll-indicator {
-      position: absolute;
-      bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      animation: bounce 2s ease-in-out infinite;
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+    .scroll-indicator span { font-size: 0.65rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+    .mouse { width: 22px; height: 36px; border: 2px solid var(--line); border-radius: 12px; position: relative; }
+    .mouse::before {
+      content: ''; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+      width: 4px; height: 8px; background: var(--gold); border-radius: 4px;
+      animation: wheel 1.8s ease-in-out infinite;
     }
 
-    .scroll-indicator span {
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.5);
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    /* ===== SECTION SHELL ===== */
+    .section {
+      padding: 110px 8vw; max-width: 1380px; margin: 0 auto; position: relative; z-index: 1;
     }
 
-    .scroll-mouse {
-      width: 24px;
-      height: 40px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-radius: 12px;
-      position: relative;
-    }
+    .sec-head { text-align: center; margin-bottom: 70px; }
 
-    .scroll-mouse::before {
-      content: '';
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 4px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 2px;
-      animation: scrollWheel 2s ease-in-out infinite;
-    }
-
-    /* ===== SECTIONS ===== */
-    section {
-      padding: 120px 20px;
-      max-width: 1200px;
-      margin: auto;
-      position: relative;
-      z-index: 10;
-    }
-
-    .section-title {
+    .sec-label {
       font-family: 'Space Grotesk', sans-serif;
-      text-align: center;
-      font-size: 2.8rem;
-      margin-bottom: 60px;
-      font-weight: 700;
-      position: relative;
+      font-size: 0.78rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
     }
 
-    .section-title span {
-      background: linear-gradient(135deg, var(--primary), var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 600;
+      color: #fff; margin-bottom: 18px; position: relative; display: inline-block;
     }
 
-    .section-title::after {
-      content: '';
-      width: 100px;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-      display: block;
-      margin: 15px auto 0;
-      border-radius: 5px;
-      animation: shimmer 2s ease infinite;
+    .sec-head .rule {
+      width: 76px; height: 2px; margin: 0 auto;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
     }
 
-    /* ===== ABOUT ===== */
-    .about-card {
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: 30px;
-      padding: 50px;
-      text-align: center;
-      transition: 0.4s;
-      position: relative;
-      overflow: hidden;
+    /* ===== OBJECTIVE ===== */
+    .objective-card {
+      background: linear-gradient(150deg, rgba(201,168,106,0.08), rgba(45,212,191,0.05));
+      border: 1px solid var(--line); border-radius: 24px;
+      padding: clamp(34px, 5vw, 64px);
+      text-align: center; position: relative; overflow: hidden;
+      backdrop-filter: blur(10px);
     }
 
-    .about-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-      transition: 0.6s;
+    .objective-card::before {
+      content: '"'; position: absolute; top: -40px; left: 30px;
+      font-family: 'Playfair Display', serif; font-size: 13rem; line-height: 1;
+      color: rgba(201,168,106,0.06);
     }
 
-    .about-card:hover::before {
-      left: 100%;
+    .objective-card p {
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 2;
+      color: rgba(236,240,244,0.9); max-width: 820px; margin: 0 auto; font-weight: 300;
+    }
+    .objective-card strong { color: var(--gold-light); font-weight: 500; }
+
+    .objective-motto {
+      margin-top: 28px; font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.25rem; color: var(--teal);
     }
 
-    .about-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 30px 60px rgba(99, 102, 241, 0.2);
+    .divider {
+      width: 100%; max-width: 1380px; margin: 0 auto; padding: 0 8vw;
+      display: flex; align-items: center; gap: 20px; position: relative; z-index: 1; opacity: 0.7;
     }
-
-    .about-card p {
-      font-size: 1.2rem;
-      line-height: 2;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .about-card strong {
-      color: var(--accent2);
-    }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    .divider span { color: var(--gold); font-size: 1rem; }
 
     /* ===== PROJECTS ===== */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 30px;
-    }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
 
     .project-card {
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: 25px;
-      padding: 35px;
-      transition: 0.4s;
-      position: relative;
-      overflow: hidden;
-      transform-style: preserve-3d;
-    }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary), var(--accent), var(--accent2));
-    }
-
-    .project-card::after {
-      content: '';
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      width: 60px;
-      height: 60px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
-      border-radius: 50%;
-      transition: 0.4s;
+      background: rgba(17,21,30,0.7); border: 1px solid var(--line);
+      border-radius: 20px; padding: 38px; transition: 0.45s; position: relative;
     }
 
     .project-card:hover {
-      transform: translateY(-15px) scale(1.02);
-      box-shadow: 0 30px 60px rgba(99, 102, 241, 0.3);
+      transform: translateY(-10px); border-color: rgba(201,168,106,0.5);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
     }
 
-    .project-card:hover::after {
-      transform: scale(1.5);
+    .project-num {
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem;
+      letter-spacing: 3px; color: var(--gold); margin-bottom: 18px; text-transform: uppercase;
     }
 
     .project-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.5rem;
-      margin-bottom: 15px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600;
+      margin-bottom: 14px; color: #fff;
     }
 
-    .project-card p {
-      color: rgba(255, 255, 255, 0.7);
-      line-height: 1.8;
-      font-size: 1rem;
-    }
+    .project-card p { color: var(--muted); font-size: 0.98rem; margin-bottom: 20px; }
+    .project-card strong { color: var(--teal); font-weight: 500; }
 
-    .project-card strong {
-      color: var(--accent2);
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 20px;
-    }
-
+    .project-tags { display: flex; flex-wrap: wrap; gap: 9px; }
     .project-tag {
-      padding: 6px 14px;
-      background: rgba(99, 102, 241, 0.2);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      border-radius: 20px;
-      font-size: 0.75rem;
-      color: var(--accent2);
-      font-weight: 500;
+      padding: 6px 15px; border: 1px solid var(--line); border-radius: 30px;
+      font-size: 0.72rem; color: var(--gold-light); letter-spacing: 0.5px;
+      background: rgba(201,168,106,0.06);
     }
+
+    /* ===== EXPERIENCE ===== */
+    .exp-container { display: grid; grid-template-columns: 1fr; gap: 36px; }
+
+    .exp-block {
+      background: linear-gradient(160deg, rgba(17,21,30,0.8), rgba(17,21,30,0.4));
+      border: 1px solid var(--line); border-radius: 22px; padding: clamp(30px, 4vw, 46px);
+    }
+
+    .exp-block-title {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 30px;
+      font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold-light);
+    }
+    .exp-block-title .icon { font-size: 1.4rem; }
+
+    .exp-card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+
+    .exp-card {
+      padding: 26px; border: 1px solid var(--line); border-radius: 16px;
+      background: rgba(11,14,20,0.5); transition: 0.35s; border-left: 3px solid var(--gold);
+    }
+    .exp-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+    .exp-card h4 { font-size: 1.12rem; color: #fff; margin-bottom: 4px; font-family: 'Space Grotesk', sans-serif; }
+    .exp-meta { font-size: 0.8rem; letter-spacing: 0.5px; color: var(--teal); margin-bottom: 12px; font-weight: 500; }
+    .exp-desc { color: var(--muted); font-size: 0.92rem; }
+    .exp-def { color: var(--gold-light); }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
     /* ===== SKILLS ===== */
-    .skills-container {
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
+    .skills-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 34px; }
+
+    .skill-col { text-align: center; }
+
+    .skill-col h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem;
+      color: var(--gold-light); margin-bottom: 26px; padding-bottom: 14px;
+      position: relative;
+    }
+    .skill-col h3::after {
+      content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 44px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--teal));
     }
 
-    .skill-category {
-      text-align: center;
-    }
-
-    .skill-category h3 {
-      font-size: 1.3rem;
-      color: rgba(255, 255, 255, 0.6);
-      margin-bottom: 20px;
-      font-weight: 500;
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-    }
+    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
     .skill {
-      padding: 14px 28px;
-      background: var(--glass);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--glass-border);
-      border-radius: 50px;
-      font-weight: 500;
-      font-size: 1rem;
-      transition: 0.3s;
-      position: relative;
-      overflow: hidden;
+      padding: 12px 24px; border: 1px solid var(--line); border-radius: 50px;
+      font-size: 0.9rem; color: rgba(236,240,244,0.88); transition: 0.3s; background: rgba(17,21,30,0.5);
     }
-
-    .skill::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-      transition: 0.5s;
-    }
-
     .skill:hover {
-      transform: translateY(-5px) scale(1.05);
-      border-color: var(--primary);
-      box-shadow: 0 15px 30px rgba(99, 102, 241, 0.3);
-    }
-
-    .skill:hover::before {
-      left: 100%;
+      transform: translateY(-4px) scale(1.04);
+      border-color: var(--teal); color: #fff;
+      box-shadow: 0 12px 28px rgba(45,212,191,0.18);
     }
 
     /* ===== CONTACT ===== */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 25px;
-    }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
 
     .contact-card {
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: 25px;
-      padding: 35px;
-      text-decoration: none;
-      color: white;
-      transition: 0.4s;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
+      background: rgba(17,21,30,0.7); border: 1px solid var(--line); border-radius: 18px;
+      padding: 34px 26px; text-align: center; text-decoration: none; color: inherit;
+      transition: 0.4s; display: block; position: relative; overflow: hidden;
     }
-
-    .contact-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      opacity: 0;
-      transition: 0.4s;
-      z-index: 0;
+    .contact-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,106,0.14), rgba(45,212,191,0.14));
+      opacity: 0; transition: 0.4s;
     }
+    .contact-card:hover::after { opacity: 1; }
+    .contact-card:hover { transform: translateY(-8px); border-color: rgba(201,168,106,0.5); }
 
-    .contact-card:hover::before {
-      opacity: 1;
+    .contact-card > * { position: relative; z-index: 1; }
+    .contact-card .icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+    .contact-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; color: var(--gold-light); margin-bottom: 8px; letter-spacing: 0.5px; }
+    .contact-card p { color: var(--muted); font-size: 0.88rem; }
+
+    /* ===== CHATBOT ===== */
+    .chatbot-toggle {
+      position: fixed; bottom: 26px; right: 26px; z-index: 2000;
+      width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), var(--teal));
+      color: #0b0e14; font-size: 1.6rem; display: flex; align-items: center;
+      justify-content: center; box-shadow: 0 12px 30px rgba(201,168,106,0.4);
+      transition: 0.35s;
     }
-
-    .contact-card > * {
-      position: relative;
-      z-index: 1;
+    .chatbot-toggle:hover { transform: scale(1.1) rotate(8deg); }
+    .chatbot-toggle .close-icon { display: none; }
+    .chatbot-window {
+      position: fixed; bottom: 100px; right: 26px; z-index: 2000;
+      width: min(380px, calc(100vw - 40px)); height: 520px;
+      background: rgba(17,21,30,0.97); border: 1px solid var(--line);
+      border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+      display: flex; flex-direction: column; transform: translateY(30px) scale(0.95);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: 0.35s;
     }
-
-    .contact-card:hover {
-      transform: translateY(-12px) scale(1.02);
-      border-color: transparent;
-      box-shadow: 0 30px 60px rgba(99, 102, 241, 0.4);
+    .chatbot-window.open { transform: translateY(0) scale(1); opacity: 1; visibility: visible; pointer-events: auto; }
+    .chatbot-head {
+      padding: 16px 20px; background: linear-gradient(135deg, rgba(201,168,106,0.18), rgba(45,212,191,0.14));
+      border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px;
     }
-
-    .contact-card .icon {
-      font-size: 2.5rem;
-      margin-bottom: 15px;
-      display: block;
+    .chatbot-head .bot-avatar {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--teal));
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #0b0e14;
     }
-
-    .contact-card h4 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-      color: var(--accent2);
+    .chatbot-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; color: #fff; line-height: 1.2; }
+    .chatbot-head p { font-size: 0.72rem; color: var(--teal); }
+    .chatbot-body {
+      flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
     }
+    .chatbot-body::-webkit-scrollbar { width: 6px; }
+    .chatbot-body::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+    .msg { max-width: 84%; padding: 10px 14px; border-radius: 16px; font-size: 0.88rem; line-height: 1.5; word-wrap: break-word; }
+    .msg.bot {
+      background: rgba(11,14,20,0.8); border: 1px solid var(--line);
+      color: rgba(236,240,244,0.92); border-bottom-left-radius: 4px; align-self: flex-start;
+    }
+    .msg.user {
+      background: linear-gradient(135deg, var(--gold), var(--teal));
+      color: #0b0e14; font-weight: 500; align-self: flex-end; border-bottom-right-radius: 4px;
+    }
+    .chatbot-foot { padding: 14px; border-top: 1px solid var(--line); display: flex; gap: 10px; background: rgba(11,14,20,0.6); }
+    .chatbot-foot input {
+      flex: 1; padding: 12px 16px; border-radius: 40px; border: 1px solid var(--line);
+      background: rgba(17,21,30,0.9); color: #fff; font-size: 0.85rem; outline: none; transition: 0.3s;
+    }
+    .chatbot-foot input:focus { border-color: var(--gold); }
+    .chatbot-foot button {
+      width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), var(--teal)); color: #0b0e14;
+      font-size: 1rem; flex-shrink: 0; transition: 0.3s;
+    }
+    .chatbot-foot button:hover { transform: scale(1.08); }
+    .chatbot-quick {
+      padding: 0 14px 4px; display: flex; gap: 8px; flex-wrap: wrap; background: transparent;
+    }
+    .chatbot-quick button {
+      font-size: 0.72rem; padding: 6px 12px; border-radius: 30px; cursor: pointer;
+      border: 1px solid var(--line); color: var(--gold-light); background: rgba(17,21,30,0.6); transition: 0.3s;
+    }
+    .chatbot-quick button:hover { border-color: var(--teal); color: #fff; }
 
-    .contact-card p {
-      color: rgba(255, 255, 255, 0.8);
-      font-size: 0.95rem;
+    /* ===== ASSISTANCE / HELP POPUP ===== */
+    .help-popup {
+      position: fixed; bottom: 100px; right: 26px; z-index: 2100;
+      width: min(300px, calc(100vw - 52px));
+      background: rgba(255,255,255,0.97); color: var(--ink);
+      border-radius: 20px; padding: 18px 18px 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      transform: translateY(20px) scale(0.92); opacity: 0; visibility: hidden;
+      transition: 0.4s; pointer-events: none;
+    }
+    .help-popup.show { transform: translateY(0) scale(1); opacity: 1; visibility: visible; pointer-events: auto; }
+    .help-popup .help-close {
+      position: absolute; top: 10px; right: 12px; background: none; border: none;
+      font-size: 1.1rem; cursor: pointer; color: #888; transition: 0.3s;
+    }
+    .help-popup .help-close:hover { color: var(--ink); transform: rotate(90deg); }
+    .help-popup .help-title {
+      display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--ink);
+    }
+    .help-popup .help-title .help-icon {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--teal)); color: #0b0e14;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .help-popup p { font-size: 0.85rem; line-height: 1.55; color: #444; margin-bottom: 12px; }
+    .help-popup .help-actions { display: flex; gap: 10px; }
+    .help-popup .help-btn {
+      flex: 1; padding: 9px 12px; border-radius: 30px; border: none; cursor: pointer;
+      font-size: 0.8rem; font-weight: 600; transition: 0.3s;
+    }
+    .help-popup .help-chat {
+      background: linear-gradient(135deg, var(--gold), var(--teal)); color: #0b0e14;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .help-popup .help-chat:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,168,106,0.4); }
+    .help-popup .help-later {
+      background: rgba(17,21,30,0.08); color: var(--ink); border: 1px solid rgba(0,0,0,0.08);
+    }
+    .help-popup .help-later:hover { background: rgba(17,21,30,0.16); }
+    .help-badge {
+      position: fixed; bottom: 96px; right: 30px; z-index: 2150;
+      background: var(--gold); color: #0b0e14;
+      width: 20px; height: 20px; border-radius: 50%;
+      font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3); animation: bubblePulse 2s ease-in-out infinite;
+    }
+    .help-badge.hidden { display: none; }
+    @keyframes bubblePulse {
+      0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); }
     }
 
     /* ===== FOOTER ===== */
     footer {
-      text-align: center;
-      padding: 40px 20px;
-      background: rgba(15, 15, 26, 0.9);
-      border-top: 1px solid var(--glass-border);
-      position: relative;
-      z-index: 10;
+      text-align: center; padding: 44px 20px; position: relative; z-index: 1;
+      border-top: 1px solid var(--line); background: rgba(11,14,20,0.9);
     }
-
-    footer p {
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 1rem;
+    footer .f-logo {
+      font-family: 'Space Grotesk', sans-serif; letter-spacing: 4px; color: var(--gold);
+      margin-bottom: 10px; font-size: 1rem;
     }
-
-    footer span {
-      color: var(--accent);
-    }
+    footer p { color: var(--muted); font-size: 0.82rem; letter-spacing: 1px; }
 
     /* ===== ANIMATIONS ===== */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(50px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+    @keyframes wheel { 0%,100% { opacity: 1; top: 7px; } 50% { opacity: 0.4; top: 16px; } }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-15px); }
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
-    }
-
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(10px); }
-    }
-
-    @keyframes scrollWheel {
-      0%, 100% { opacity: 1; top: 8px; }
-      50% { opacity: 0.5; top: 20px; }
-    }
-
-    @keyframes shimmer {
-      0%, 100% { width: 100px; }
-      50% { width: 150px; }
-    }
-
-    /* ===== REVEAL ANIMATION ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 0.8s ease;
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 0; transform: translateY(44px); transition: all 0.85s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 768px) {
-      nav {
-        padding: 15px 20px;
-      }
-
+    @media (max-width: 860px) {
       .nav-links {
-        display: none;
+        position: fixed; top: 68px; right: -100%; flex-direction: column;
+        background: rgba(11,14,20,0.97); padding: 32px; gap: 22px;
+        min-width: 220px; border-radius: 0 0 0 20px; border-left: 1px solid var(--line);
+        border-bottom: 1px solid var(--line); transition: right 0.4s;
       }
-
-      .hero h1 {
-        font-size: 2.5rem;
-      }
-
-      .hero-subtitle {
-        font-size: 1.1rem;
-      }
-
-      .profile-pic {
-        width: 140px;
-        height: 140px;
-      }
-
-      .section-title {
-        font-size: 2rem;
-      }
-
-      .about-card {
-        padding: 30px;
-      }
-
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .skills {
-        gap: 10px;
-        padding: 0 10px;
-      }
-
-      .skill {
-        padding: 10px 16px;
-        font-size: 0.85rem;
-      }
-
-      .skill-category h3 {
-        font-size: 1.1rem;
-      }
-
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
+      .nav-links.open { right: 0; }
+      .nav-toggle { display: block; }
+      .skills-wrap { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 480px) {
-      .hero h1 {
-        font-size: 2rem;
-      }
-
-      .hero-subtitle {
-        font-size: 1rem;
-      }
-
-      .section-title {
-        font-size: 1.6rem;
-      }
-
-      .skill {
-        padding: 8px 14px;
-        font-size: 0.75rem;
-      }
+    @media (max-width: 560px) {
+      .section { padding: 80px 22px; }
+      .hero h1 { font-size: 2.5rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- THREE.JS BACKGROUND -->
-  <div id="canvas-container"></div>
-
-  <!-- NAVIGATION -->
-  <nav>
-    <div class="logo">TD</div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-content">
-      <div class="profile-container">
-        <div class="profile-glow"></div>
-        <img src="devi.jpg" alt="Tulsi Devi M" class="profile-pic" />
-      </div>
-      <h1>Tulsi Devi M</h1>
-      <p class="hero-subtitle">Aspiring AI Engineer & Tech Explorer</p>
-      <p class="hero-tagline">B.Tech in Artificial Intelligence & Data Science</p>
+  <!-- INTRO OVERLAY -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-avatar">
+      <img class="avatar-face" src="devi.jpg" alt="Tulsi Devi M" />
+      <div class="wave-hand">👋</div>
     </div>
-    <div class="scroll-indicator">
-      <span>Scroll</span>
-      <div class="scroll-mouse"></div>
+    <div class="intro-text" id="introText"></div>
+    <div class="intro-dots" id="introDots">
+      <span></span><span></span><span></span>
     </div>
   </div>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <h2 class="section-title"><span>About Me</span></h2>
-    <div class="about-card reveal">
-      <p>
-        I am currently pursuing a <strong>B.Tech in Artificial Intelligence and Data Science</strong>
-        at <strong>Kongunadu College of Engineering and Technology</strong>.
-        I am deeply passionate about technology, innovation, and building intelligent systems.
-      </p>
-      <br>
-      <p>
-        I enjoy exploring emerging AI trends, working on real-world projects, and constantly upgrading my skills.
-        My belief is simple: <strong>Learn by doing. Grow by building.</strong>
-      </p>
+<div id="canvas-container"></div>
+
+  <!-- NAVIGATION -->
+  <header id="header">
+    <div class="logo">TULSI<span>.</span>DEVI</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Objective</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </header>
+
+<!-- HERO -->
+  <section class="hero">
+    <div class="avatar-wrap">
+      <div class="avatar-bubble" id="avatarBubble">👋 Welcome!</div>
+      <div class="avatar-ring">
+        <img class="avatar-photo" src="devi.jpg" alt="Tulsi Devi M" />
+      </div>
+      <div class="avatar-hand">👋</div>
+    </div>
+    <div class="hero-greeting">✦ Aspiring AI Engineer & Tech Explorer ✦</div>
+    <h1>I'm Tulsi Devi M</h1>
+    <p class="hero-title">Crafting intelligent systems with <strong>Java</strong>, <strong>Python</strong> &amp; <strong>AI</strong></p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-solid">View Work</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="mouse"></div>
     </div>
   </section>
 
+  <!-- OBJECTIVE -->
+  <section id="about" class="section">
+    <div class="sec-head reveal">
+      <div class="sec-label">Objective</div>
+      <h2 class="sec-title">Who I Am</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="objective-card reveal">
+      <p>
+        Ambitious student pursuing a <strong>B.Tech in Artificial Intelligence &amp; Data Science</strong>,
+        equipped with academic proficiency in <strong>Java</strong>, <strong>Python</strong>, and
+        <strong>machine learning</strong> concepts. Eager to apply logical problem-solving and software
+        development skills to real-world projects while gaining valuable industry exposure.
+      </p>
+      <div class="objective-motto">"Learn by doing. Grow by building."</div>
+    </div>
+  </section>
+
+  <div class="divider"><span>❖</span></div>
+
   <!-- PROJECTS -->
-  <section id="projects">
-    <h2 class="section-title"><span>Projects</span></h2>
+  <section id="projects" class="section">
+    <div class="sec-head reveal">
+      <div class="sec-label">Portfolio</div>
+      <h2 class="sec-title">Featured Projects</h2>
+      <div class="rule"></div>
+    </div>
     <div class="project-grid">
       <div class="project-card reveal">
+        <div class="project-num">Project 01</div>
         <h3>TechMate AI</h3>
         <p>
-          Personalized AI professor assistant built using Streamlit, Gemini LLM,
-          ChromaDB, and vector embeddings to support academic tasks.
+          Personalized AI professor assistant built using <strong>Streamlit</strong>, <strong>Gemini LLM</strong>,
+          <strong>ChromaDB</strong>, and vector embeddings to support academic tasks.
         </p>
         <div class="project-tags">
           <span class="project-tag">Streamlit</span>
@@ -724,237 +672,582 @@
       </div>
 
       <div class="project-card reveal">
-        <h3>InsurAI (Ongoing)</h3>
+        <div class="project-num">Project 02</div>
+        <h3>InsurAI</h3>
         <p>
-          <strong>Corporate Policy Automation and Intelligence System</strong> – An AI-driven platform
+          <strong>Corporate Policy Automation &amp; Intelligence System</strong> — An AI-driven platform
           to automate insurance policy workflows, improve decision-making, and enhance customer experience.
         </p>
         <div class="project-tags">
           <span class="project-tag">AI Automation</span>
-          <span class="project-tag">Machine Learning</span>
-          <span class="project-tag">NLP</span>
+          <span class="project-tag">Java</span>
+          <span class="project-tag">SQL</span>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="divider"><span>❖</span></div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <div class="sec-head reveal">
+      <div class="sec-label">Journey So Far</div>
+      <h2 class="sec-title">Experience</h2>
+      <div class="rule"></div>
+    </div>
+<div class="exp-container">
+      <div class="exp-block reveal">
+        <div class="exp-block-title"><span class="icon">🏆</span> Hackathons</div>
+        <div class="exp-card-list">
+          <div class="exp-card">
+<h4>NIT | Ideathon</h4>
+            <p class="exp-meta">Feb 2026 · Trichy, Tamil Nadu</p>
+<p class="exp-desc"><span class="exp-def">Ideathon AI/ML</span> — AI/ML-driven solution for <span class="exp-def">DTM</span> &amp; Intelligent Drainage Design.</p>
+            <div class="exp-tags"><span class="project-tag">Backend: Python</span></div>
+          </div>
+
+          <div class="exp-card">
+<h4>HACK INDIA | Offline Scholar</h4>
+            <p class="exp-meta">Mar 2025 · Namakkal, Tamil Nadu</p>
+<p class="exp-desc"><span class="exp-def">Offline Scholar</span> is an edge-cached offline learning platform that delivers educational videos and study materials to rural communities without internet access.</p>
+            <div class="exp-tags">
+              <span class="project-tag">Frontend: HTML &amp; CSS</span>
+              <span class="project-tag">Backend: Python with Flask</span>
+              <span class="project-tag">Database: SQL</span>
+              <span class="project-tag">Desktop App: Java</span>
+            </div>
+          </div>
+
+          <div class="exp-card">
+            <h4>VIT | Diet-Planner</h4>
+            <p class="exp-meta">Jan 2025 · Chennai, Tamil Nadu</p>
+            <p class="exp-desc"><span class="exp-def">Diet-Planner</span> — Designed a personalized diet planning solution using core web technologies.</p>
+            <div class="exp-tags">
+              <span class="project-tag">Frontend: HTML/CSS</span>
+              <span class="project-tag">Backend: Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>❖</span></div>
 
   <!-- SKILLS -->
-  <section id="skills">
-    <h2 class="section-title"><span>Skills</span></h2>
-    <div class="skills-container">
-      <div class="skill-category reveal">
+  <section id="skills" class="section">
+    <div class="sec-head reveal">
+      <div class="sec-label">Capabilities</div>
+      <h2 class="sec-title">Skills</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="skills-wrap">
+      <div class="skill-col reveal">
         <h3>Technical Skills</h3>
         <div class="skills">
-          <div class="skill">🐍 Python</div>
-          <div class="skill">☕ Java</div>
-          <div class="skill">🌐 HTML/CSS</div>
-          <div class="skill">🤖 Machine Learning</div>
-          <div class="skill">📊 Data Science</div>
-          <div class="skill">💾 SQL</div>
-          <div class="skill">🍃 MongoDB</div>
+          <span class="skill">☕ Java</span>
+          <span class="skill">💾 SQL</span>
+          <span class="skill">🐍 Python</span>
+          <span class="skill">🤖 AI</span>
+          <span class="skill">📊 Tableau</span>
+          <span class="skill">🧠 Critical Thinking</span>
+          <span class="skill">👥 Leadership</span>
         </div>
       </div>
-      <div class="skill-category reveal">
+
+      <div class="skill-col reveal">
         <h3>Languages</h3>
         <div class="skills">
-          <div class="skill">English</div>
-          <div class="skill">Tamil</div>
-          <div class="skill">Telugu</div>
-          <div class="skill">Kannada</div>
-          <div class="skill">Hindi</div>
+          <span class="skill">English</span>
+          <span class="skill">Tamil</span>
+          <span class="skill">Telugu</span>
+<span class="skill">Kannada</span>
         </div>
       </div>
-      <div class="skill-category reveal">
+
+      <div class="skill-col reveal">
         <h3>Strengths</h3>
         <div class="skills">
-          <div class="skill">Strong Communication</div>
-          <div class="skill">Quick Learner</div>
-          <div class="skill">Problem Solving</div>
-          <div class="skill">Teamwork</div>
+          <span class="skill">Strong Communication</span>
+          <span class="skill">Quick Learner</span>
+          <span class="skill">Problem Solving</span>
+          <span class="skill">Teamwork</span>
         </div>
       </div>
     </div>
   </section>
 
+  <div class="divider"><span>❖</span></div>
+
   <!-- CONTACT -->
-  <section id="contact">
-    <h2 class="section-title"><span>Connect With Me</span></h2>
-    <div class="contact-grid">
+  <section id="contact" class="section">
+    <div class="sec-head reveal">
+<div class="sec-label">Contact</div>
+      <h2 class="sec-title">Get In Touch</h2>
+      <div class="rule"></div>
+    </div>
+<div class="contact-grid">
       <a class="contact-card reveal" href="mailto:tulsidevi7213@gmail.com">
-        <span class="icon">✉️</span>
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="34" height="34" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </span>
         <h4>Email</h4>
         <p>tulsidevi7213@gmail.com</p>
       </a>
 
       <a class="contact-card reveal" href="https://github.com/Tulsi-Devi" target="_blank">
-        <span class="icon">🐙</span>
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="34" height="34" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </span>
         <h4>GitHub</h4>
         <p>github.com/Tulsi-Devi</p>
       </a>
 
       <a class="contact-card reveal" href="https://www.linkedin.com/" target="_blank">
-        <span class="icon">💼</span>
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="34" height="34" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </span>
         <h4>LinkedIn</h4>
         <p>View Profile</p>
       </a>
 
       <a class="contact-card reveal" href="https://wa.me/919487631775" target="_blank">
-        <span class="icon">💬</span>
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="34" height="34" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+          </svg>
+        </span>
         <h4>WhatsApp</h4>
         <p>+91 94876 31775</p>
       </a>
     </div>
   </section>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-logo">TULSI DEVI M</div>
+    <p>© 2025 · Crafted with elegance · Aspiring AI Engineer</p>
+  </footer>
+
+  <!-- ASSISTANCE / HELP POPUP -->
+  <div class="help-badge" id="helpBadge">!</div>
+  <div class="help-popup" id="helpPopup">
+    <button class="help-close" id="helpClose" aria-label="Close help">✕</button>
+    <div class="help-title">
+      <span class="help-icon">🎧</span>
+      <span>Need Assistance?</span>
+    </div>
+    <p>Hi there! 👋 I'm the <strong>Portfolio Assistant</strong>. I can answer questions about Tulsi's education, projects, skills, experience, and how to contact her.</p>
+    <div class="help-actions">
+      <button class="help-btn help-chat" id="helpChatBtn">💬 Chat with me</button>
+      <button class="help-btn help-later" id="helpLaterBtn">Later</button>
+    </div>
+  </div>
+
+  <!-- AI CHATBOT -->
+  <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open AI chatbot">
+    <span class="chat-icon">💬</span>
+    <span class="close-icon">✕</span>
+  </button>
+
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-head">
+      <div class="bot-avatar">🤖</div>
+      <div>
+        <h3>Portfolio Assistant</h3>
+        <p>Ask me about Tulsi's work</p>
+      </div>
+    </div>
+    <div class="chatbot-body" id="chatbotBody">
+      <div class="msg bot">Hi! I'm Tulsi's AI portfolio assistant. 🤖<br>Ask me anything about her education, projects, skills, experience, or how to contact her.</div>
+    </div>
+    <div class="chatbot-quick">
+      <button data-q="What projects has Tulsi built?">Projects</button>
+      <button data-q="What are Tulsi's skills?">Skills</button>
+      <button data-q="Tell me about Tulsi's education">Education</button>
+      <button data-q="How can I contact Tulsi?">Contact</button>
+    </div>
+    <div class="chatbot-foot">
+      <input type="text" id="chatbotInput" placeholder="Ask about the portfolio..." autocomplete="off" />
+      <button id="chatbotSend" aria-label="Send">➤</button>
+    </div>
+  </div>
+
   <!-- THREE.JS -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
-    // THREE.JS SCENE SETUP
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
-    // CREATE PARTICLES
-    const particlesGeometry = new THREE.BufferGeometry();
-    const particlesCount = 2000;
-    const posArray = new Float32Array(particlesCount * 3);
+    // Particles
+    const geo = new THREE.BufferGeometry();
+    const count = 1600;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count * 3; i++) pos[i] = (Math.random() - 0.5) * 14;
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
 
-    for(let i = 0; i < particlesCount * 3; i++) {
-      posArray[i] = (Math.random() - 0.5) * 15;
-    }
-
-    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-
-    // CREATE STAR MATERIAL
-    const particlesMaterial = new THREE.PointsMaterial({
-      size: 0.02,
-      color: 0x6366f1,
-      transparent: true,
-      opacity: 0.8,
+    const mat = new THREE.PointsMaterial({
+      size: 0.018, color: 0xc9a86a, transparent: true, opacity: 0.7,
       blending: THREE.AdditiveBlending
     });
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
 
-    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-    scene.add(particlesMesh);
-
-    // CREATE FLOATING SHAPES
+    // Floating elegant shapes
     const shapes = [];
-    const shapeGeometries = [
-      new THREE.TorusGeometry(0.5, 0.2, 16, 100),
-      new THREE.IcosahedronGeometry(0.5, 0),
-      new THREE.OctahedronGeometry(0.5, 0),
-      new THREE.TetrahedronGeometry(0.5, 0)
-    ];
-
-    const shapeMaterials = [
-      new THREE.MeshBasicMaterial({ color: 0x6366f1, wireframe: true, transparent: true, opacity: 0.3 }),
-      new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.3 }),
-      new THREE.MeshBasicMaterial({ color: 0xf472b6, wireframe: true, transparent: true, opacity: 0.3 }),
-      new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.3 })
-    ];
-
-    for (let i = 0; i < 20; i++) {
-      const geom = shapeGeometries[Math.floor(Math.random() * shapeGeometries.length)];
-      const mat = shapeMaterials[Math.floor(Math.random() * shapeMaterials.length)];
-      const mesh = new THREE.Mesh(geom, mat);
-      
-      mesh.position.x = (Math.random() - 0.5) * 10;
-      mesh.position.y = (Math.random() - 0.5) * 10;
+    const geos = [new THREE.IcosahedronGeometry(0.4, 0), new THREE.OctahedronGeometry(0.4, 0), new THREE.TorusGeometry(0.4, 0.16, 14, 60)];
+    const colors = [0xc9a86a, 0x2dd4bf, 0xe6cf9a];
+    for (let i = 0; i < 14; i++) {
+      const g = geos[Math.floor(Math.random() * geos.length)];
+      const m = new THREE.MeshBasicMaterial({
+        color: colors[i % 3], wireframe: true, transparent: true, opacity: i % 2 === 0 ? 0.16 : 0.3
+      });
+      const mesh = new THREE.Mesh(g, m);
+      mesh.position.x = (Math.random() - 0.5) * 12;
+      mesh.position.y = (Math.random() - 0.5) * 12;
       mesh.position.z = (Math.random() - 0.5) * 5;
-      
       mesh.rotation.x = Math.random() * Math.PI;
       mesh.rotation.y = Math.random() * Math.PI;
-      
       mesh.userData = {
-        rotationSpeed: {
-          x: (Math.random() - 0.5) * 0.01,
-          y: (Math.random() - 0.5) * 0.01
-        },
+        rx: (Math.random() - 0.5) * 0.008,
+        ry: (Math.random() - 0.5) * 0.008,
         floatSpeed: Math.random() * 0.002 + 0.001,
-        floatOffset: Math.random() * Math.PI * 2
+        offset: Math.random() * Math.PI * 2
       };
-      
       shapes.push(mesh);
       scene.add(mesh);
     }
 
     camera.position.z = 3;
 
-    // MOUSE INTERACTION
-    let mouseX = 0;
-    let mouseY = 0;
-    let targetX = 0;
-    let targetY = 0;
-
-    document.addEventListener('mousemove', (event) => {
-      mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+    let mx = 0, my = 0, tx = 0, ty = 0;
+    document.addEventListener('mousemove', (e) => {
+      mx = (e.clientX / window.innerWidth) * 2 - 1;
+      my = -(e.clientY / window.innerHeight) * 2 + 1;
     });
 
-    // ANIMATION LOOP
     let time = 0;
     function animate() {
       requestAnimationFrame(animate);
       time += 0.001;
+      tx += (mx - tx) * 0.05;
+      ty += (my - ty) * 0.05;
 
-      // Smooth mouse follow
-      targetX += (mouseX - targetX) * 0.05;
-      targetY += (mouseY - targetY) * 0.05;
+      points.rotation.y = time * 0.06;
+      points.rotation.x = ty * 0.2;
 
-      // Rotate particles
-      particlesMesh.rotation.y = time * 0.1;
-      particlesMesh.rotation.x = targetY * 0.2;
-
-      // Animate shapes
-      shapes.forEach((shape) => {
-        shape.rotation.x += shape.userData.rotationSpeed.x;
-        shape.rotation.y += shape.userData.rotationSpeed.y;
-        
-        // Floating animation
-        shape.position.y += Math.sin(time * 100 * shape.userData.floatSpeed + shape.userData.floatOffset) * 0.002;
+      shapes.forEach((s) => {
+        s.rotation.x += s.userData.rx;
+        s.rotation.y += s.userData.ry;
+        s.position.y += Math.sin(time * 90 * s.userData.floatSpeed + s.userData.offset) * 0.002;
       });
 
-      camera.position.x = targetX * 0.5;
-      camera.position.y = targetY * 0.5;
+      camera.position.x = tx * 0.4;
+      camera.position.y = ty * 0.4;
       camera.lookAt(scene.position);
-
       renderer.render(scene, camera);
     }
-
     animate();
 
-    // RESIZE HANDLER
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // SCROLL REVEAL ANIMATION
-    const revealElements = document.querySelectorAll('.reveal');
+    // Header scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
 
+    // Mobile nav
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Reveal
+    const revealEls = document.querySelectorAll('.reveal');
     function checkReveal() {
-      const windowHeight = window.innerHeight;
-      revealElements.forEach((element) => {
-        const elementTop = element.getBoundingClientRect().top;
-        const revealPoint = 150;
-        
-        if (elementTop < windowHeight - revealPoint) {
-          element.classList.add('active');
-        }
+      const h = window.innerHeight;
+      revealEls.forEach(el => {
+        if (el.getBoundingClientRect().top < h - 70) el.classList.add('active');
       });
     }
-
-    window.addEventListener('scroll', checkReveal);
+window.addEventListener('scroll', checkReveal);
     checkReveal();
+
+    // ===== AI CHATBOT =====
+    (function() {
+      const toggleBtn = document.getElementById('chatbotToggle');
+      const windowEl = document.getElementById('chatbotWindow');
+      const body = document.getElementById('chatbotBody');
+      const input = document.getElementById('chatbotInput');
+      const sendBtn = document.getElementById('chatbotSend');
+      const chatIcon = toggleBtn.querySelector('.chat-icon');
+      const closeIcon = toggleBtn.querySelector('.close-icon');
+
+      // Knowledge base: answers ONLY portfolio-related topics
+      const pairs = [
+        {
+          match: ['name', 'who', 'about tulsi', 'introduce', 'yourself', 'tulsi devi', 'portfolio owner', 'her name'],
+          answer: "This is the portfolio of <strong>Tulsi Devi M</strong>, an aspiring AI Engineer pursuing a B.Tech in Artificial Intelligence &amp; Data Science."
+        },
+        {
+          match: ['education', 'study', 'degree', 'course', 'college', 'b.tech', 'academic'],
+          answer: "She is pursuing a <strong>B.Tech in Artificial Intelligence &amp; Data Science</strong>, with academic proficiency in Java, Python, and machine learning."
+        },
+        {
+          match: ['objective', 'goal', 'career', 'aim', 'about her', 'summary', 'who i am'],
+          answer: "Her objective: to apply logical problem-solving and software development skills to real-world projects and gain valuable industry exposure. Her motto is: <em>'Learn by doing. Grow by building.'</em>"
+        },
+        {
+          match: ['project', 'build', 'portfolio work', 'techmate', 'insurai', 'developed'],
+          answer: "Her featured projects include:\n\u2022 <strong>TechMate AI</strong> — AI professor assistant (Streamlit, Gemini LLM, ChromaDB, vector embeddings).\n\u2022 <strong>InsurAI</strong> — Corporate Policy Automation &amp; Intelligence System (AI/ML, NLP)."
+        },
+        {
+          match: ['techmate'],
+          answer: "<strong>TechMate AI</strong> is a personalized AI professor assistant built with Streamlit, Gemini LLM, ChromaDB, and vector embeddings to support academic tasks."
+        },
+        {
+          match: ['insurai', 'insurance'],
+          answer: "<strong>InsurAI</strong> is a Corporate Policy Automation &amp; Intelligence System — an AI-driven platform that automates insurance policy workflows, improves decision-making, and enhances customer experience."
+        },
+        {
+          match: ['experience', 'internship', 'hackathon', 'journey', 'work history', 'nit', 'hack india', 'vit', 'diet', 'offline scholar', 'ideathon', 'infosys'],
+          answer: "Her experience includes:\n\u2022 <strong>Infosys Springboard Internship</strong> — Generative AI &amp; Agentic AI.\n\u2022 <strong>NIT Ideathon</strong> — AI/ML solution for DTM &amp; Intelligent Drainage Design.\n\u2022 <strong>HACK INDIA Offline Scholar</strong> — offline learning platform.\n\u2022 <strong>VIT Diet-Planner</strong> — personalized diet planning solution."
+        },
+        {
+          match: ['skill', 'technical', 'know', 'expertise', 'languages', 'proficien', 'strength', 'javas', 'python', 'sql', 'tableau'],
+          answer: "Her technical skills include <strong>Java, SQL, Python, AI, Tableau, Critical Thinking, and Leadership</strong>. Strong areas: Communication, Quick Learning, Problem Solving, and Teamwork. She speaks English, Tamil, Telugu, Kannada, and Hindi."
+        },
+        {
+          match: ['contact', 'email', 'reach', 'connect', 'phone', 'whatsapp', 'github', 'linkedin', 'mail'],
+          answer: "You can reach her at: \n\u2022 Email: tulsidevi7213@gmail.com\n\u2022 GitHub: github.com/Tulsi-Devi\n\u2022 WhatsApp: +91 94876 31775\n\u2022 LinkedIn: View Profile (contact section)"
+        },
+        {
+          match: ['visitor', 'counter', 'count', 'anonymous'],
+          answer: "This portfolio does not track or count visitors — your privacy is respected."
+        },
+        {
+          match: ['avatar'],
+          answer: "Yes! The avatar on the front page is Tulsi's photo with a waving hand, used to welcome visitors."
+        },
+        {
+          match: ['welcome', 'hello', 'hi ', 'hey', 'greet'],
+          answer: "Hello! 👋 I'm Tulsi's AI portfolio assistant. I can answer questions about her education, projects, skills, experience, and contact info. What would you like to know?"
+        }
+      ];
+
+      // Off-topic fallback messages (refuse unrelated topics)
+      const fallbacks = [
+        "I'm only trained to answer questions about Tulsi's portfolio. Try asking about her projects, skills, experience, education, or contact details.",
+        "That's outside my knowledge. I can only help with questions about Tulsi Devi M's portfolio. Ask me about her projects, skills, or experience!",
+        "I'm a portfolio assistant, so I only know about Tulsi's work. Feel free to ask about her education, projects, skills, or how to contact her."
+      ];
+
+      function norm(s) {
+        return ' ' + s.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+      }
+
+      function getAnswer(raw) {
+        const q = norm(raw);
+        let best = null;
+        for (const p of pairs) {
+          for (const k of p.match) {
+            if (q.indexOf(norm(k)) !== -1) {
+              // prefer the longest matching keyword
+              if (!best || k.length > best.matched.length) {
+                best = { matched: k, answer: p.answer };
+              }
+            }
+          }
+        }
+        if (best) return best.answer;
+        // Random off-topic refusal
+        return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+      }
+
+      function addMsg(text, who) {
+        const div = document.createElement('div');
+        div.className = 'msg ' + who;
+        div.innerHTML = text.replace(/\n/g, '<br>');
+        body.appendChild(div);
+        body.scrollTop = body.scrollHeight;
+        return div;
+      }
+
+      function ask(q) {
+        const userMsg = addMsg(q.replace(/</g, '<'), 'user');
+        // Simulate a short "thinking" delay
+        setTimeout(function() {
+          userMsg.classList.remove('user');
+          addMsg(getAnswer(q), 'bot');
+        }, 400);
+      }
+
+      function handleSend() {
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = '';
+        ask(q);
+      }
+
+      sendBtn.addEventListener('click', handleSend);
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') handleSend();
+      });
+
+      // Quick suggestion buttons
+      document.querySelectorAll('.chatbot-quick button').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          ask(this.getAttribute('data-q'));
+        });
+      });
+
+      // Toggle open/close
+      function toggleChat() {
+        const isOpen = windowEl.classList.contains('open');
+        windowEl.classList.toggle('open');
+        if (!isOpen) {
+          chatIcon.style.display = 'none';
+          closeIcon.style.display = 'block';
+          input.focus();
+        } else {
+          chatIcon.style.display = 'block';
+          closeIcon.style.display = 'none';
+        }
+      }
+      toggleBtn.addEventListener('click', toggleChat);
+
+      // When the help popup's "Chat with me" button is clicked,
+      // open the chatbot and hide the help popup.
+      const helpChatBtn = document.getElementById('helpChatBtn');
+      if (helpChatBtn) {
+        helpChatBtn.addEventListener('click', function() {
+          const hPopup = document.getElementById('helpPopup');
+          const hBadge = document.getElementById('helpBadge');
+          if (hPopup) hPopup.classList.remove('show');
+          if (hBadge) hBadge.classList.add('hidden');
+          if (!windowEl.classList.contains('open')) toggleChat();
+        });
+      }
+    })();
+
+    // ===== ASSISTANCE / HELP POPUP LOGIC =====
+    (function() {
+      const helpPopup = document.getElementById('helpPopup');
+      const helpClose = document.getElementById('helpClose');
+      const helpBadge = document.getElementById('helpBadge');
+      const helpLaterBtn = document.getElementById('helpLaterBtn');
+
+      function hidePopup() {
+        helpPopup.classList.remove('show');
+        helpBadge.classList.add('hidden');
+        // Don't show again: set a flag in session storage
+        sessionStorage.setItem('help_dismissed', 'true');
+      }
+
+      // Closing actions
+      if (helpClose) helpClose.addEventListener('click', hidePopup);
+      if (helpLaterBtn) helpLaterBtn.addEventListener('click', hidePopup);
+
+      function showHelp() {
+        if (sessionStorage.getItem('help_dismissed')) return;
+        helpPopup.classList.add('show');
+      }
+
+      // Show the help popup right after the intro finishes
+      // (approx 7s total intro duration + buffer)
+      window.setTimeout(showHelp, 7200);
+    })();
+
+    // ===== INTRO WELCOME SEQUENCE =====
+    (function() {
+      const overlay = document.getElementById('introOverlay');
+      const textEl = document.getElementById('introText');
+      const dotsEl = document.getElementById('introDots');
+
+      // Skip intro if already seen this session (so it only plays on first visit)
+      if (sessionStorage.getItem('intro_played')) {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+        document.body.classList.remove('has-intro');
+        return;
+      }
+
+      // Show the welcome bubble & waving hand while the intro plays
+      document.body.classList.add('has-intro');
+
+      // Lock scrolling while intro plays
+      document.body.style.overflow = 'hidden';
+
+const messages = [
+        { txt: '👋 Hello!', show: 500, hold: 1500 },
+        { txt: 'Welcome to my portfolio!', show: 2200, hold: 1800 },
+        { txt: 'Explore my work below ✨', show: 4100, hold: 1500 }
+      ];
+
+      let step = 0;
+      function showText(m) {
+        textEl.innerHTML = m.txt;
+        textEl.classList.add('show');
+        dotsEl.classList.add('show');
+      }
+
+      function typeMessage(m, i, done) {
+        if (i === 0) {
+          textEl.textContent = '';
+          textEl.classList.remove('show');
+          dotsEl.classList.remove('show');
+        }
+        requestAnimationFrame(function() {
+          textEl.textContent = m.txt.slice(0, i);
+          textEl.classList.add('show');
+          if (i < m.txt.length) {
+            setTimeout(function() { typeMessage(m, i + 2, done); }, m.show / m.txt.length);
+          } else {
+            setTimeout(done, m.hold);
+          }
+        });
+      }
+
+      function next() {
+        if (step < messages.length) {
+          const m = messages[step];
+          step++;
+          typeMessage(m, 0, next);
+} else {
+          // Finished: reveal the portfolio
+          dotsEl.classList.remove('show');
+          overlay.classList.add('hidden');
+          // Hide the welcome bubble & waving hand now that the user has entered
+          document.body.classList.remove('has-intro');
+          document.body.style.overflow = '';
+          sessionStorage.setItem('intro_played', 'true');
+        }
+      }
+
+      // Small delay before starting so the avatar appears first
+      setTimeout(next, 400);
+    })();
   </script>
 </body>
 </html>
+
 
 
 
